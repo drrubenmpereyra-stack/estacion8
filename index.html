@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estación 8 | Clínica de la Convergencia</title>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <style>
+        body { background: #050508; color: #d4af37; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .panel { border: 1px solid #d4af37; padding: 40px; width: 90%; max-width: 500px; background: #0d1117; border-radius: 10px; }
+        h3 { border-bottom: 1px solid #d4af37; padding-bottom: 10px; margin-top: 0; text-transform: uppercase; }
+        input, select { display: block; width: 100%; margin: 12px 0; padding: 12px; background: #000; border: 1px solid #d4af37; color: #d4af37; box-sizing: border-box; }
+        button { padding: 12px 20px; cursor: pointer; border: 1px solid #d4af37; background: transparent; color: #d4af37; margin: 5px 0; width: 100%; transition: 0.3s; }
+        button:hover { background: #d4af37; color: #000; }
+        .instruccion { font-size: 0.85em; margin-bottom: 20px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h3>ESTACIÓN 8: LABORATORIO CONTRATRANSFERENCIAL</h3>
+    <input type="text" id="nombre" placeholder="APELLIDO Nombre">
+    
+    <div class="instruccion">
+        <p>1. Ingrese su nombre.</p>
+        <p>2. Acceda al Laboratorio para resolver las 10 viñetas.</p>
+        <p>3. Regrese con los índices de neutralidad y riesgo obtenidos.</p>
+        <button onclick="window.open('https://drrubenmpereyra-stack.github.io/lab_contratransferencial/', '_blank')">IR AL LABORATORIO</button>
+    </div>
+
+    <input type="number" id="neutralidad" placeholder="Índice de estabilidad neutral (1-10)">
+    <input type="text" id="identificacion" placeholder="Grado de identificación proyectiva">
+    <select id="riesgo">
+        <option value="" disabled selected>Nivel de riesgo contratransferencial</option>
+        <option value="Bajo">Bajo</option>
+        <option value="Medio">Medio</option>
+        <option value="Alto">Alto</option>
+    </select>
+
+    <button onclick="guardarDatos()">GUARDAR AUDITORÍA</button>
+    <button onclick="window.location.href='https://drrubenmpereyra-stack.github.io/mapa-global-estaciones/'">CERRAR Y VOLVER AL MAPA</button>
+</div>
+
+<script>
+    const firebaseConfig = { apiKey: "AIzaSyD47_2UtWLFI_VRVvvXVAqn4zZzZ4d1ggo", projectId: "av-clinica-convergencia", authDomain: "av-clinica-convergencia.firebaseapp.com", databaseURL: "https://av-clinica-convergencia-default-rtdb.firebaseio.com", storageBucket: "av-clinica-convergencia.firebasestorage.app", messagingSenderId: "939404425675", appId: "1:939404425675:web:8cfae157099efabd741e4e" };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    async function guardarDatos() {
+        const datos = {
+            usuario: document.getElementById('nombre').value,
+            estabilidad_neutral: document.getElementById('neutralidad').value,
+            identificacion_proyectiva: document.getElementById('identificacion').value,
+            riesgo_contratransferencial: document.getElementById('riesgo').value,
+            fecha: new Date().toISOString()
+        };
+
+        if(!datos.usuario) return alert("Por favor, ingrese su nombre.");
+
+        try {
+            await db.collection("progreso_estacion_8").add(datos);
+            alert("Auditoría de la Estación 8 registrada correctamente.");
+        } catch (e) {
+            alert("Error al guardar: " + e.message);
+        }
+    }
+</script>
+</body>
+</html>
